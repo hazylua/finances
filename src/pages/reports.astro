@@ -1,0 +1,34 @@
+---
+import { listAccountOverviews } from "../accounts";
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { REPORTING_TIME_ZONE, todayIn } from "../shared/dates";
+import { t } from "../shared/i18n";
+import { ReportsView } from "../app/ReportsView";
+import { listCategories } from "../categories";
+import { buildCashFlowReport } from "../reports";
+import { filterFromSearchParams } from "../transactions";
+
+const { filter, ignored } = filterFromSearchParams(Astro.url.searchParams);
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const [report, accounts, categories] = await Promise.all([
+  buildCashFlowReport(database, filter),
+  listAccountOverviews(database),
+  listCategories(database),
+]);
+---
+
+<AppLayout
+  title={t("reports.cashFlow.pageTitle")}
+  current="/reports"
+>
+  <ReportsView
+    client:load
+    initialFilter={filter}
+    ignoredParams={ignored}
+    today={today}
+    report={report}
+    accounts={accounts}
+    categories={categories}
+  />
+</AppLayout>

@@ -1,0 +1,47 @@
+---
+import AppLayout from "../../app/AppLayout.astro";
+import { PageSheet } from "../../shared/self";
+import { database } from "../../app/database";
+import PeriodLinks from "../../app/PeriodLinks.astro";
+import { listCategories } from "../../categories";
+import { buildMerchantSpending } from "../../reports";
+import { MerchantSpending } from "../../reports/ui";
+import { appUrl } from "../../shared/app-url";
+import { addMonths, monthOf, REPORTING_TIME_ZONE, todayIn, type LocalDate } from "../../shared/dates";
+import { formatDateRange } from "../../shared/format";
+import { t } from "../../shared/i18n";
+
+const CHOICES = [1, 3, 12] as const;
+const asked = Number(Astro.url.searchParams.get("months"));
+const months = CHOICES.find((choice) => choice === asked) ?? 3;
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const from = `${addMonths(monthOf(today), 1 - months)}-01` as LocalDate;
+const [spending, categories] = await Promise.all([
+  buildMerchantSpending(database, today, months),
+  listCategories(database),
+]);
+---
+
+<AppLayout
+  title={t("reports.merchants.title")}
+  description={formatDateRange({ from, to: today })}
+  current="/reports/merchants"
+>
+  <PeriodLinks
+    slot="actions"
+    label={t("reports.merchants.period")}
+    options={CHOICES.map((choice) => ({
+      href: appUrl(`/reports/merchants?months=${choice}`),
+      label: choice === 1 ? t("reports.merchants.thisMonth") : t("reports.months", { count: choice }),
+      chosen: choice === months,
+    }))}
+  />
+  <PageSheet>
+    <MerchantSpending
+      spending={spending}
+      from={from}
+      to={today}
+      categoryNames={Object.fromEntries(categories.map((category) => [category.id, category.name]))}
+    />
+  </PageSheet>
+</AppLayout>

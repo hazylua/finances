@@ -1,0 +1,25 @@
+---
+type Props = {
+  label: string;
+  options: readonly { href: string; label: string; chosen: boolean }[];
+};
+const { label, options } = Astro.props;
+---
+
+<nav data-scope="segmented" data-part="container" aria-label={label}>
+  {
+    options.map((option) => (
+      <a
+        data-scope="segmented"
+        data-part="option"
+        data-chosen={option.chosen ? "yes" : undefined}
+        aria-current={option.chosen ? "page" : undefined}
+        href={option.href}
+      >
+        <span data-scope="segmented" data-part="option-text">
+          {option.label}
+        </span>
+      </a>
+    ))
+  }
+</nav>

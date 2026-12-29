@@ -1,0 +1,180 @@
+---
+import { createElement, Fragment as ReactFragment } from "react";
+
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { NetPositionChart, SpendingByDayChart } from "../app/OverviewCharts";
+import {
+  AccountsTable,
+  NetPositionFigure,
+  SpendingByCategory,
+  SpendingHeadline,
+  ThisMonth,
+  UsuallyByNow,
+} from "../app/OverviewPanels";
+import { ChartTableToggle } from "../charts";
+import { buildOverview } from "../reports";
+import { customReportToSearchParams } from "../reports/ui";
+import { appUrl } from "../shared/app-url";
+import { addDays, addMonths, monthOf, REPORTING_TIME_ZONE, todayIn } from "../shared/dates";
+import { formatDayMonth, formatDayRange, formatMonthName } from "../shared/format";
+import { t } from "../shared/i18n";
+import {
+  ButtonLink,
+  Icon,
+  Link,
+  Section,
+  SegmentedLinks,
+  PageSheet,
+  SectionPair,
+} from "../shared/self";
+import { filterToSearchParams } from "../transactions/ui";
+
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const overview = await buildOverview(database, today);
+const monthStart = `${today.slice(0, 8)}01`;
+const lastMonth = overview.spending.periods?.previous;
+const thisMonthName = formatMonthName(monthOf(today));
+const lastMonthName = formatMonthName(addMonths(monthOf(today), -1));
+
+const RANGES = [
+  { key: "1m", days: 31 },
+  { key: "3m", days: 92 },
+  { key: "all", days: undefined },
+] as const;
+const rangeKey = Astro.url.searchParams.get("net");
+const range = RANGES.find((candidate) => candidate.key === rangeKey) ?? RANGES[2];
+const rangeStart = range.days === undefined ? undefined : addDays(today, 1 - range.days);
+const netDaily =
+  rangeStart === undefined
+    ? overview.netPositionDaily
+    : overview.netPositionDaily.map((series) => ({
+        ...series,
+        points: series.points.filter((point) => point.date >= rangeStart),
+      }));
+
+const tableGlyph = createElement(Icon, { scope: "button", name: "icon", glyph: "table-2" });
+const netActions = createElement(
+  ReactFragment,
+  null,
+  createElement(SegmentedLinks, {
+    label: t("overview.netPosition.span"),
+    size: "sm",
+    held: "panel.action",
+    options: RANGES.map((option) => ({
+      href: appUrl(option.key === "all" ? "/" : `/?net=${option.key}`),
+      label: t(`overview.netPosition.spans.${option.key}`),
+      chosen: option.key === range.key,
+    })),
+  }),
+  createElement(ChartTableToggle, { glyph: tableGlyph }),
+);
+const spendingActions = createElement(
+  ReactFragment,
+  null,
+  createElement(
+    ButtonLink,
+    {
+      variant: "secondary",
+      size: "sm",
+      held: "panel.action",
+      href: appUrl(`/reports/custom?${customReportToSearchParams(overview.spending.spec).toString()}`),
+    },
+    t("overview.spending.openReport"),
+  ),
+  createElement(ChartTableToggle, { glyph: tableGlyph }),
+);
+const accountsAction = createElement(
+  ButtonLink,
+  { variant: "ghost", size: "sm", held: "panel.action", href: appUrl("/transactions") },
+  t("overview.accounts.allTransactions"),
+);
+const uncategorizedHref = appUrl(
+  `/transactions?${filterToSearchParams({ categoryIds: [null], kinds: ["income", "expense"] }).toString()}`,
+);
+---
+
+<AppLayout
+  title={t("overview.title")}
+  current="/"
+>
+  {
+    overview.uncategorizedCount > 0 ? (
+      <p slot="actions" class="page-note" data-uncategorized>
+        <span class="muted">
+          {t("overview.uncategorized", { count: overview.uncategorizedCount })}
+        </span>
+        <Link href={uncategorizedHref}>
+          {t("overview.categorize", { count: overview.uncategorizedCount })}
+        </Link>
+      </p>
+    ) : null
+  }
+  <PageSheet>
+    <SectionPair share="wide">
+      <Section
+        slot="main"
+        title={t("overview.netPosition.title")}
+        titleId="net-heading"
+        actions={netActions}
+      >
+        <div class="stack gap-block">
+          <NetPositionFigure daily={overview.netPositionDaily} today={today} />
+          <NetPositionChart client:visible daily={netDaily} />
+        </div>
+      </Section>
+      <Section
+        slot="side"
+        title={t("overview.thisMonth.title")}
+        titleId="month-heading"
+        description={lastMonth
+          ? t("overview.thisMonth.description", {
+              current: formatDayRange({ from: monthStart, to: today }),
+              previous: formatDayRange(lastMonth),
+            })
+          : undefined}
+      >
+        <ThisMonth totals={overview.thisMonth} previous={overview.lastMonthToDate} />
+      </Section>
+    </SectionPair>
+    <Section
+      title={t("overview.spending.title")}
+      titleId="spending-heading"
+      actions={spendingActions}
+    >
+      <div class="spending-split">
+        <div class="stack gap-block">
+          <SpendingHeadline spending={overview.spendingByDay} today={today} />
+          <SpendingByDayChart
+            client:visible
+            spending={overview.spendingByDay}
+            today={today}
+            monthName={thisMonthName}
+            lastMonthName={lastMonthName}
+          />
+        </div>
+        <SpendingByCategory report={overview.spending} categories={overview.categories} />
+      </div>
+    </Section>
+    <SectionPair>
+      <Section
+        slot="main"
+        title={t("overview.accounts.title")}
+        titleId="accounts-heading"
+        actions={accountsAction}
+      >
+        <AccountsTable accounts={overview.accounts} />
+      </Section>
+      <Section
+        slot="side"
+        title={t("overview.usual.title")}
+        titleId="usual-heading"
+        description={lastMonth
+          ? t("overview.usual.description", { date: formatDayMonth(lastMonth.to) })
+          : t("overview.usual.descriptionWithoutDate")}
+      >
+        <UsuallyByNow payments={overview.usuallyByNow} categories={overview.categories} />
+      </Section>
+    </SectionPair>
+  </PageSheet>
+</AppLayout>

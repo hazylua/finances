@@ -1,0 +1,1 @@
+ALTER TABLE "transactions" ADD COLUMN "provider_transfer" boolean DEFAULT false NOT NULL;

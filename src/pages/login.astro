@@ -1,0 +1,132 @@
+---
+import { t } from "../shared/i18n";
+import { z } from "../shared/zod";
+
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { passwordHash, SESSION_COOKIE, setSessionCookie } from "../app/session";
+import { authenticate, redirectAfterSignIn, signIn } from "../auth";
+import { appUrl } from "../shared/app-url";
+import { readBodyWithLimit } from "../shared/http";
+import { PasswordPrompt } from "../shared/PasswordPrompt";
+import { REPORTING_TIME_ZONE } from "../shared/dates";
+import { Icon, Notice } from "../shared/self";
+
+const MAX_PASSWORD_LENGTH = 1024;
+const MAX_SIGN_IN_BODY_BYTES = 1024 * 1024;
+
+const signInFormSchema = z.object({
+  password: z.string().min(1).max(MAX_PASSWORD_LENGTH),
+});
+
+const destination = redirectAfterSignIn(Astro.url.searchParams.get("next"));
+
+function clientAddress(): string | undefined {
+  try {
+    return Astro.clientAddress;
+  } catch {
+    return undefined;
+  }
+}
+
+let message: string | undefined;
+
+if (Astro.request.method === "POST") {
+  const body = await readBodyWithLimit(Astro.request, MAX_SIGN_IN_BODY_BYTES);
+  const form = body === undefined ? undefined : new URLSearchParams(body);
+  const parsed = signInFormSchema.safeParse({ password: form?.get("password") ?? undefined });
+  if (!parsed.success) {
+    Astro.response.status = 400;
+    message = t("auth.missingPassword");
+  } else {
+    const now = new Date();
+    const result = await signIn(database, {
+      password: parsed.data.password,
+      address: clientAddress(),
+      passwordHash,
+      now,
+    });
+    if (result.ok) {
+      setSessionCookie(Astro.cookies, result.value.token, result.value.session.expiresAt);
+      return Astro.redirect(appUrl(destination), 303);
+    }
+    if (result.error.kind === "throttled") {
+      const seconds = Math.ceil((result.error.retryAt.getTime() - now.getTime()) / 1000);
+      const minutes = Math.ceil(seconds / 60);
+      Astro.response.status = 429;
+      Astro.response.headers.set("Retry-After", String(seconds));
+      message = t("auth.throttled", { count: minutes });
+    } else {
+      Astro.response.status = 401;
+      message = t("auth.wrongPassword");
+    }
+  }
+} else {
+  const token = Astro.cookies.get(SESSION_COOKIE)?.value;
+  if (token !== undefined && (await authenticate(database, token, new Date())) !== undefined) {
+    return Astro.redirect(appUrl(destination), 303);
+  }
+}
+
+const now = new Date();
+const nowText = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: REPORTING_TIME_ZONE,
+})
+  .format(now)
+  .replace(/,? (\d{2}:\d{2})$/, " · $1")
+  .replace(",", "");
+---
+
+<AppLayout title={t("auth.title")} navigation={false}>
+  <form data-scope="sign-in-prompt" data-part="ask" method="post" data-sign-in-form>
+    <div data-scope="sign-in-prompt" data-part="command">
+      <Icon scope="sign-in-prompt" name="command-mark" glyph="dollar-sign" />
+      <h1 data-scope="sign-in-prompt" data-part="command-text">{t("auth.command")}</h1>
+    </div>
+    <PasswordPrompt
+      client:load
+      action={t("auth.submit")}
+      invalid={message !== undefined}
+      id="password"
+      name="password"
+      aria-label={t("auth.password")}
+      autoComplete="current-password"
+      required
+      maxLength={MAX_PASSWORD_LENGTH}
+      autoFocus
+    />
+    {message === undefined ? null : <Notice kind="failure" tone="danger">{message}</Notice>}
+  </form>
+  <footer
+    slot="foot"
+    data-scope="footer"
+    data-part="container"
+    data-look="status"
+    data-held="sign-in-prompt.foot"
+  >
+    <div data-scope="footer" data-part="bar">
+      <div data-scope="footer" data-part="start">
+        <span data-scope="status-item" data-part="container" data-tone="neutral">
+          <span data-scope="status-item" data-part="mark"></span>
+          <span data-scope="status-item" data-part="label">{t("auth.signedOut")}</span>
+        </span>
+        <span data-scope="status-item" data-part="container">
+          <span data-scope="status-item" data-part="label">hazylua.dev</span>
+        </span>
+      </div>
+      <div data-scope="footer" data-part="end">
+        <div data-scope="footer" data-part="end-content">
+          <span data-scope="status-item" data-part="container" data-content="technical">
+            <time data-scope="status-item" data-part="label" datetime={now.toISOString()}>{nowText}</time>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</AppLayout>

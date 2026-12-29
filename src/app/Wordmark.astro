@@ -1,0 +1,22 @@
+---
+import { wordmarkMarkup } from "../../vendor/self-web/wordmark.js";
+import { appUrl } from "../shared/app-url";
+
+type Props = {
+  held?: string;
+  label?: string;
+  size?: "title" | "display";
+};
+
+const { held, label, size = "title" } = Astro.props;
+---
+
+<a
+  data-scope="wordmark"
+  data-part="container"
+  data-size={size}
+  data-held={held}
+  href={appUrl("/")}
+  aria-label={label}
+  set:html={wordmarkMarkup("://finances")}
+/>

@@ -1,0 +1,1 @@
+DROP TABLE "pluggy_webhook_events" CASCADE;

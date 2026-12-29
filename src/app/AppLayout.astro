@@ -1,0 +1,384 @@
+---
+import { actions, isInputError } from "astro:actions";
+
+import { buildSidebarFacts, listSavedReports, type SidebarFacts } from "../reports";
+import { savedReportHref } from "../reports/ui";
+import { appUrl } from "../shared/app-url";
+import { REPORTING_TIME_ZONE } from "../shared/dates";
+import { LOCALE, t } from "../shared/i18n";
+import { formatLocalDate, formatRecentTime } from "../shared/format";
+import { Icon, NavItem, TabBarItem, type Glyph } from "../shared/self";
+import { modeFrom } from "./appearance";
+import Wordmark from "./Wordmark.astro";
+import { database } from "./database";
+import { listSyncableProviders, providerLabel, type ProviderOption } from "./providers";
+import "../../vendor/self-web/self-web.css";
+import "../shared/self.css";
+import "./frame.css";
+import "./charts.css";
+import plexSans400 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexSans500 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
+import plexSans600 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
+import plexSerif400 from "../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
+import lilex400 from "../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
+import homeScreenIcon from "./home-screen-icon.png?url&no-inline";
+import icon from "./icon.svg?url&no-inline";
+
+type Props = {
+  title: string;
+  description?: string | undefined;
+  current?: string;
+  navigation?: boolean;
+};
+
+const { title, description, current, navigation = true } = Astro.props;
+const mode = modeFrom(Astro.cookies);
+const fonts = [plexSans400, plexSans500, plexSans600, plexSerif400, lilex400];
+
+type Place = { href: string; label: string; icon: Glyph };
+const places: Place[] = [
+  { href: "/", label: t("overview.title"), icon: "layout-dashboard" },
+  { href: "/transactions", label: t("transactions.title"), icon: "arrow-left-right" },
+  { href: "/reports/recurring", label: t("app.nav.recurring"), icon: "repeat" },
+];
+const reportPlaces: Place[] = [
+  { href: "/reports", label: t("reports.cashFlow.pageTitle"), icon: "chart-column" },
+  { href: "/reports/trends", label: t("reports.trends.title"), icon: "calendar" },
+  { href: "/reports/merchants", label: t("reports.merchants.title"), icon: "wallet" },
+  { href: "/reports/net-worth", label: t("reports.netWorth.title"), icon: "landmark" },
+  { href: "/reports/custom", label: t("reports.custom.title"), icon: "sliders-horizontal" },
+];
+const tabs: Place[] = [
+  { href: "/", label: t("overview.title"), icon: "layout-dashboard" },
+  { href: "/transactions", label: t("transactions.title"), icon: "arrow-left-right" },
+  { href: "/reports", label: t("app.nav.reports"), icon: "chart-column" },
+];
+
+const [providers, savedReports, facts]: [
+  ProviderOption[],
+  Awaited<ReturnType<typeof listSavedReports>>,
+  SidebarFacts | undefined,
+] = navigation
+  ? await Promise.all([
+      listSyncableProviders(),
+      listSavedReports(database),
+      buildSidebarFacts(database),
+    ])
+  : [[], [], undefined];
+
+const syncResult = navigation ? Astro.getActionResult(actions.sync.runProvider) : undefined;
+let syncMessage: { text: string; tone: "success" | "warning" | "danger" } | undefined;
+if (syncResult?.error) {
+  syncMessage = isInputError(syncResult.error)
+    ? { text: t("sync.errors.noProvider"), tone: "warning" }
+    : { text: t("sync.errors.failed", { cause: syncResult.error.message }), tone: "danger" };
+} else if (syncResult?.data) {
+  const { connections, cause, providerName, transactionsUpserted } = syncResult.data;
+  syncMessage =
+    connections === 0
+      ? { text: t("sync.results.noConnections"), tone: "warning" }
+      : cause !== undefined
+        ? {
+            text: t("sync.results.failed", { provider: providerLabel(providerName), cause }),
+            tone: "danger",
+          }
+        : {
+            text: t("sync.results.synced", { count: transactionsUpserted }),
+            tone: "success",
+          };
+}
+const selectedName = syncResult?.data?.providerName ?? providers[0]?.name;
+const selected = providers.find((p) => p.name === selectedName) ?? providers[0];
+const STATUS_TONES = {
+  active: "success",
+  failing: "warning",
+  needs_reauthorization: "danger",
+} as const;
+const now = new Date();
+const syncedText = (() => {
+  if (selected?.syncedAt === undefined) return t("sync.never");
+  const time = formatRecentTime(selected.syncedAt, now, REPORTING_TIME_ZONE);
+  return facts?.newestDate === undefined
+    ? t("sync.age", { time })
+    : t("sync.ageUpTo", { time, date: formatLocalDate(facts.newestDate).slice(0, 5) });
+})();
+const counts: Record<string, number | undefined> = {
+  "/transactions": facts?.uncategorizedCount || undefined,
+};
+const isCurrent = (href: string) => href === current;
+const moreCurrent = !tabs.some((tab) => isCurrent(tab.href));
+---
+
+<!doctype html>
+<html lang={LOCALE} data-mode={mode} data-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content={mode === "system" ? "light dark" : mode} />
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" type="image/svg+xml" href={icon} />
+    <link rel="apple-touch-icon" href={homeScreenIcon} />
+    <title>{t("app.pageTitle", { page: title })}</title>
+  </head>
+  <body>
+    {
+      navigation ? (
+        <div data-scope="workbench-frame" data-part="frame">
+          <aside
+            data-scope="sidebar"
+            data-part="container"
+            data-look="list"
+            data-held="workbench-frame.sidebar"
+            id="frame-sidebar"
+            popover
+            aria-label={t("app.sidebar")}
+          >
+            <div data-scope="sidebar" data-part="panel">
+              <div data-scope="sidebar" data-part="head">
+                <div data-scope="sidebar" data-part="head-content">
+                  <Wordmark />
+                  <button
+                    data-scope="button"
+                    data-part="container"
+                    data-variant="icon"
+                    type="button"
+                    popovertarget="frame-sidebar"
+                    popovertargetaction="hide"
+                    aria-label={t("app.closeSidebar")}
+                    title={t("app.closeSidebar")}
+                  >
+                    <Icon scope="button" name="icon" glyph="x" />
+                  </button>
+                </div>
+              </div>
+              <nav data-scope="sidebar" data-part="navigation" aria-label={t("app.navigation")}>
+                <div data-scope="sidebar" data-part="places">
+                  {places.map((place) => (
+                    <NavItem
+                      href={appUrl(place.href)}
+                      icon={place.icon}
+                      current={isCurrent(place.href)}
+                      count={counts[place.href]}
+                    >
+                      {place.label}
+                    </NavItem>
+                  ))}
+                  <div class="frame-nav-group" role="group" aria-labelledby="nav-reports">
+                    <span class="frame-group-name" id="nav-reports">
+                      {t("app.nav.reports")}
+                    </span>
+                    {reportPlaces.map((place) => (
+                      <NavItem href={appUrl(place.href)} icon={place.icon} current={isCurrent(place.href)}>
+                        {place.label}
+                      </NavItem>
+                    ))}
+                    {savedReports.map((report) => (
+                      <NavItem href={savedReportHref(report)} icon="bookmark">
+                        {report.name}
+                      </NavItem>
+                    ))}
+                  </div>
+                </div>
+              </nav>
+              <div data-scope="sidebar" data-part="foot">
+                <div data-scope="sidebar" data-part="foot-content">
+                  {selected === undefined ? (
+                    <a
+                      data-scope="button"
+                      data-part="container"
+                      data-variant="secondary"
+                      data-size="sm"
+                      href={appUrl("/settings")}
+                      data-no-providers
+                    >
+                      <span data-scope="button" data-part="label">
+                        {t("sync.connectBank")}
+                      </span>
+                    </a>
+                  ) : (
+                    <form method="post" action={actions.sync.runProvider} id="frame-sync" data-sync-now>
+                      <div data-scope="sync-status" data-part="container">
+                        <div
+                          data-scope="dot"
+                          data-part="container"
+                          data-word="hidden"
+                          data-tone={STATUS_TONES[selected.status]}
+                          data-held="sync-status.state"
+                          role="img"
+                          aria-label={t(`sync.statuses.${selected.status}`)}
+                        >
+                          <div data-scope="dot" data-part="mark" />
+                        </div>
+                        <div data-scope="sync-status" data-part="text">
+                          {providers.length === 1 ? (
+                            <>
+                              <span data-scope="sync-status" data-part="source">
+                                {selected.label}
+                              </span>
+                              <input type="hidden" name="providerName" value={selected.name} />
+                            </>
+                          ) : (
+                            <select
+                              data-scope="sync-status"
+                              data-part="source"
+                              class="frame-source"
+                              name="providerName"
+                              aria-label={t("sync.provider")}
+                            >
+                              {providers.map((provider) => (
+                                <option value={provider.name} selected={provider.name === selected.name}>
+                                  {provider.label}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                          <span data-scope="sync-status" data-part="age">
+                            {syncedText}
+                          </span>
+                        </div>
+                        <button
+                          data-scope="button"
+                          data-part="container"
+                          data-variant="icon"
+                          data-held="sync-status.action"
+                          type="submit"
+                          aria-label={t("sync.now")}
+                          title={t("sync.now")}
+                        >
+                          <Icon scope="button" name="icon" glyph="refresh-cw" />
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                  <div
+                    data-scope="statusarea"
+                    data-part="area"
+                    data-content={syncMessage === undefined ? "empty" : "message"}
+                    data-tone={syncMessage?.tone}
+                    data-closable="no"
+                    role="status"
+                    tabindex="-1"
+                  >
+                    <div
+                      data-scope="statusarea"
+                      data-part="message"
+                      data-sync-result={syncMessage === undefined ? undefined : ""}
+                    >
+                      <span data-scope="statusarea" data-part="text">
+                        {syncMessage?.text}
+                      </span>
+                    </div>
+                  </div>
+                  <NavItem href={appUrl("/settings")} icon="settings" current={isCurrent("/settings")}>
+                    {t("settings.title")}
+                  </NavItem>
+                  <form method="post" action={appUrl("/logout")} class="frame-sign-out" data-sign-out>
+                    <button data-scope="nav-item" data-part="container" type="submit">
+                      <span data-scope="nav-item" data-part="lead">
+                        <Icon scope="nav-item" name="icon" glyph="log-out" />
+                        <span data-scope="nav-item" data-part="name">
+                          {t("auth.signOut")}
+                        </span>
+                      </span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <header data-scope="workbench-frame" data-part="phone-bar">
+            <Wordmark held="workbench-frame.phone-wordmark" label={t("app.home")} />
+            {selected === undefined ? null : (
+              <div data-scope="workbench-frame" data-part="phone-end">
+                <div data-scope="workbench-frame" data-part="phone-status">
+                  <div
+                    data-scope="dot"
+                    data-part="container"
+                    data-word="hidden"
+                    data-tone={STATUS_TONES[selected.status]}
+                    role="img"
+                    aria-label={t("sync.providerStatus", {
+                      provider: selected.label,
+                      status: t(`sync.statuses.${selected.status}`),
+                      synced: syncedText,
+                    })}
+                    title={`${selected.label} · ${syncedText}`}
+                  >
+                    <div data-scope="dot" data-part="mark" />
+                  </div>
+                  <button
+                    data-scope="button"
+                    data-part="container"
+                    data-variant="icon"
+                    type="submit"
+                    form="frame-sync"
+                    aria-label={t("sync.now")}
+                    title={t("sync.now")}
+                  >
+                    <Icon scope="button" name="icon" glyph="refresh-cw" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </header>
+          <main data-scope="workbench-frame" data-part="main">
+            <div data-scope="page" data-part="container">
+              <div data-scope="page" data-part="head">
+                <div data-scope="page" data-part="heading">
+                  <h1 data-scope="page" data-part="title">
+                    {title}
+                  </h1>
+                  {description === undefined ? null : (
+                    <p data-scope="page" data-part="description">
+                      {description}
+                    </p>
+                  )}
+                </div>
+                {Astro.slots.has("actions") ? (
+                  <div data-scope="page" data-part="actions">
+                    <slot name="actions" />
+                  </div>
+                ) : null}
+              </div>
+              <slot />
+            </div>
+          </main>
+          <nav
+            data-scope="tab-bar"
+            data-part="container"
+            data-held="workbench-frame.tab-bar"
+            aria-label={t("app.places")}
+          >
+            <div data-scope="tab-bar" data-part="items">
+              {tabs.map((tab) => (
+                <TabBarItem href={appUrl(tab.href)} icon={tab.icon} current={isCurrent(tab.href)}>
+                  {tab.label}
+                </TabBarItem>
+              ))}
+              <button
+                data-scope="tab-bar-item"
+                data-part="container"
+                type="button"
+                popovertarget="frame-sidebar"
+                aria-current={moreCurrent ? "page" : undefined}
+              >
+                <Icon scope="tab-bar-item" name="icon" glyph="ellipsis" />
+                <span data-scope="tab-bar-item" data-part="label">
+                  {t("app.more")}
+                </span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      ) : (
+        <div data-scope="sign-in-prompt" data-part="screen">
+          <main data-scope="sign-in-prompt" data-part="column">
+            <Wordmark held="sign-in-prompt.wordmark" size="display" />
+            <slot />
+          </main>
+          <slot name="foot" />
+        </div>
+      )
+    }
+  </body>
+</html>

@@ -1,0 +1,91 @@
+[data-scope="table"][data-part="grid"] > :is(thead, tbody, tfoot) {
+  display: contents;
+}
+[data-scope="table"] :is(th, td) {
+  text-align: inherit;
+  vertical-align: inherit;
+}
+[data-scope="table"][data-part="name"],
+[data-scope="table"][data-part="head-name"] {
+  text-align: start;
+}
+[data-scope="table"] :is(button[data-part="head-name-text"], button[data-part="head-text"]) {
+  cursor: pointer;
+}
+[data-scope="table"]
+  :is(button[data-part="head-name-text"], button[data-part="head-text"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+:is(input, select)[data-scope="text-control"][data-part="value"],
+input[data-scope="prompt"][data-part="value"] {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  outline: none;
+  cursor: inherit;
+}
+select[data-scope="text-control"][data-part="value"] {
+  cursor: pointer;
+}
+[data-scope="text-control"][data-part="container"]:has(> select) {
+  cursor: pointer;
+}
+input[data-scope="text-control"][data-part="value"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+
+[data-scope="checkbox"][data-part="box"] > input[data-native] {
+  position: absolute;
+  inset: -1px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-scope="checkbox"][data-part="container"]:has(> [data-part="box"] > input:checked) {
+  --checkbox-box-background-color: var(--color-accent-fill);
+  --checkbox-box-border-color: var(--color-accent-fill);
+  --checkbox-mark-visibility: initial;
+}
+
+[data-scope="description-list"] dd {
+  margin: 0;
+}
+
+details[data-scope="filter-menu"][open] {
+  --filter-menu-layer-display: flex;
+}
+details[data-scope="filter-menu"] > summary {
+  cursor: pointer;
+}
+details[data-scope="filter-menu"][data-filled] > summary {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+[data-held="notice.action"] {
+  flex: none;
+}
+
+[data-amount-sign] {
+  color: var(--amount-tone, currentColor);
+}
+
+[data-scope="table"][data-part="cell-value"] > [data-scope="data-bar"][data-part="container"] {
+  flex: 1 1 0;
+  inline-size: auto;
+}
+
+[data-scope="table"][data-part="name-stack"] {
+  min-inline-size: 0;
+}
+[data-scope="table"][data-part="name-text"],
+[data-scope="table"][data-part="name-detail"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: clip visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

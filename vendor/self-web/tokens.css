@@ -1,0 +1,1017 @@
+/* SELF 40.0.0: its tokens as custom properties
+   Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
+/* Set a context on any element, and everything inside follows it:
+   data-mode="light" | "dark" | "system" (default light)
+   data-density="compact" | "roomy" (default compact) */
+
+@property --color-scrim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --size-type-overline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-overline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-overline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-meta {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-meta {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-meta {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-small {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-small {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-small {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-body {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-body {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-body {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-prose {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-prose {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-prose {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-title {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-title {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-title {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-headline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-headline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-headline {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-display {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-display {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --tracking-type-display {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-wordmark-meta {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-wordmark-title {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-wordmark-sidebar {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-wordmark-icon {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-wordmark-display {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-block {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-section {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-space-group {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-radius-ctl {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-radius-bubble {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-control-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-control-h-sm {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-target-min {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-icon-stroke {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --color-room {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --opacity-disabled {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --opacity-faded {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-room-blur {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --duration-fast {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --duration-enter {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --color-palette-bg-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-2-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-strong-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-muted-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-hover-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-hover-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-contrast-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-haze-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-scheme-end-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-tint-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-ink-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-wall-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-spark-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-bg-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-surface-2-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-border-strong-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-text-muted-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-hover-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-fill-hover-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-accent-contrast-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-success-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-warning-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-danger-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-haze-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-scheme-end-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-brand-tint-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-ink-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-wall-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-swatch-spark-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-1-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-2-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-3-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-4-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-5-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-palette-series-6-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-surface-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-border-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-text-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-fill-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-success {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-warning {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-haze {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-scheme-end {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-brand-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-swatch-spark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-series-6 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-shadow-pop {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --opacity-room {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-type-base {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --line-height-type-base {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --size-radius-card {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail-edge {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-rail-bar {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --size-notice-start {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer self.tokens {
+  :root {
+    color-scheme: light;
+    --color-scrim: rgb(0 0 0 / 0.45);
+    --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Lilex", "IBM Plex Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    --font-display: "IBM Plex Serif", "Georgia", serif;
+    --size-type-overline: 0.6875rem;
+    --line-height-type-overline: 1.4;
+    --tracking-type-overline: 0;
+    --size-type-meta: 0.75rem;
+    --line-height-type-meta: 1.4;
+    --tracking-type-meta: 0;
+    --size-type-small: 0.8125rem;
+    --line-height-type-small: 1.45;
+    --tracking-type-small: 0;
+    --size-type-body: 0.875rem;
+    --line-height-type-body: 1.45;
+    --tracking-type-body: 0;
+    --size-type-prose: 1rem;
+    --line-height-type-prose: 1.55;
+    --tracking-type-prose: 0;
+    --size-type-title: 1.25rem;
+    --line-height-type-title: 1.3;
+    --tracking-type-title: -0.013;
+    --size-type-headline: 1.75rem;
+    --line-height-type-headline: 1.25;
+    --tracking-type-headline: -0.022;
+    --size-type-display: 2.5rem;
+    --line-height-type-display: 1.2;
+    --tracking-type-display: -0.025;
+    --size-wordmark-meta: 0.8125rem;
+    --size-wordmark-title: 1.375rem;
+    --size-wordmark-sidebar: 1.875rem;
+    --size-wordmark-icon: 2.125rem;
+    --size-wordmark-display: 2.75rem;
+    --size-space: 0.25rem;
+    --size-space-block: 1rem;
+    --size-space-section: 1.5rem;
+    --size-space-group: 2.5rem;
+    --size-radius-ctl: 4px;
+    --size-radius-bubble: 8px;
+    --size-control-h: 32px;
+    --size-control-h-sm: 24px;
+    --size-target-min: 40px;
+    --size-icon-stroke: 1.25px;
+    --size-rail: 3px;
+    --color-room: var(--color-bg);
+    --opacity-disabled: 0.55;
+    --opacity-faded: 0.7;
+    --size-room-blur: 16px;
+    --duration-fast: 120ms;
+    --duration-enter: 200ms;
+    --ease-enter: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+    --color-palette-bg-light: #ced8e5;
+    --color-palette-surface-light: #ffffff;
+    --color-palette-surface-2-light: #ebeef4;
+    --color-palette-border-light: #c7ccd5;
+    --color-palette-border-strong-light: #826c7a;
+    --color-palette-text-light: #2f1b2b;
+    --color-palette-text-muted-light: #5b4856;
+    --color-palette-accent-light: #2f1b2b;
+    --color-palette-accent-hover-light: #1a0817;
+    --color-palette-accent-fill-light: #341f2f;
+    --color-palette-accent-fill-hover-light: #4e3648;
+    --color-palette-accent-contrast-light: #ffffff;
+    --color-palette-success-light: #37575e;
+    --color-palette-warning-light: #78471e;
+    --color-palette-danger-light: #803d52;
+    --color-palette-brand-haze-light: #685462;
+    --color-palette-brand-scheme-end-light: #a199d5;
+    --color-palette-brand-light: #685dae;
+    --color-palette-brand-tint-light: #b3c3d4;
+    --color-palette-swatch-ink-light: #341f2f;
+    --color-palette-swatch-wall-light: #ced8e5;
+    --color-palette-swatch-spark-light: #685dae;
+    --color-palette-series-1-light: #6b649a;
+    --color-palette-series-2-light: #9e6a60;
+    --color-palette-series-3-light: #597a9e;
+    --color-palette-series-4-light: #6b5264;
+    --color-palette-series-5-light: #657199;
+    --color-palette-series-6-light: #937053;
+    --color-palette-bg-dark: #131016;
+    --color-palette-surface-dark: #1e1a21;
+    --color-palette-surface-2-dark: #2c282f;
+    --color-palette-border-dark: #37333a;
+    --color-palette-border-strong-dark: #857f88;
+    --color-palette-text-dark: #ebe3e6;
+    --color-palette-text-muted-dark: #abb1b9;
+    --color-palette-accent-dark: #dce3ed;
+    --color-palette-accent-hover-dark: #ffffff;
+    --color-palette-accent-fill-dark: #c8d3df;
+    --color-palette-accent-fill-hover-dark: #dce6f3;
+    --color-palette-accent-contrast-dark: #1a161d;
+    --color-palette-success-dark: #aac6cc;
+    --color-palette-warning-dark: #efb58a;
+    --color-palette-danger-dark: #e59cb0;
+    --color-palette-brand-haze-dark: #a2a6ad;
+    --color-palette-brand-scheme-end-dark: #726c9f;
+    --color-palette-brand-dark: #aca2ed;
+    --color-palette-brand-tint-dark: #2e3d4b;
+    --color-palette-swatch-ink-dark: #341f2f;
+    --color-palette-swatch-wall-dark: #ced8e5;
+    --color-palette-swatch-spark-dark: #685dae;
+    --color-palette-series-1-dark: #b2aae5;
+    --color-palette-series-2-dark: #cc9387;
+    --color-palette-series-3-dark: #7293b9;
+    --color-palette-series-4-dark: #e9c8de;
+    --color-palette-series-5-dark: #9eaad5;
+    --color-palette-series-6-dark: #a47f61;
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.95;
+    --size-type-base: var(--size-type-body);
+    --line-height-type-base: var(--line-height-type-body);
+    --size-radius-card: 6px;
+    --size-rail-edge: var(--size-rail);
+    --size-rail-bar: 0px;
+    --size-notice-start: 16px;
+  }
+
+  [data-mode="light"] {
+    color-scheme: light;
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.95;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --color-bg: var(--color-palette-bg-dark);
+    --color-surface: var(--color-palette-surface-dark);
+    --color-surface-2: var(--color-palette-surface-2-dark);
+    --color-border: var(--color-palette-border-dark);
+    --color-border-strong: var(--color-palette-border-strong-dark);
+    --color-text: var(--color-palette-text-dark);
+    --color-text-muted: var(--color-palette-text-muted-dark);
+    --color-accent: var(--color-palette-accent-dark);
+    --color-accent-hover: var(--color-palette-accent-hover-dark);
+    --color-accent-fill: var(--color-palette-accent-fill-dark);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-dark);
+    --color-accent-contrast: var(--color-palette-accent-contrast-dark);
+    --color-success: var(--color-palette-success-dark);
+    --color-warning: var(--color-palette-warning-dark);
+    --color-danger: var(--color-palette-danger-dark);
+    --color-brand-haze: var(--color-palette-brand-haze-dark);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
+    --color-brand: var(--color-palette-brand-dark);
+    --color-brand-tint: var(--color-palette-brand-tint-dark);
+    --color-swatch-ink: var(--color-palette-swatch-ink-dark);
+    --color-swatch-wall: var(--color-palette-swatch-wall-dark);
+    --color-swatch-spark: var(--color-palette-swatch-spark-dark);
+    --color-series-1: var(--color-palette-series-1-dark);
+    --color-series-2: var(--color-palette-series-2-dark);
+    --color-series-3: var(--color-palette-series-3-dark);
+    --color-series-4: var(--color-palette-series-4-dark);
+    --color-series-5: var(--color-palette-series-5-dark);
+    --color-series-6: var(--color-palette-series-6-dark);
+    --color-shadow-pop: rgb(0 0 0 / 0.6);
+    --opacity-room: 0.85;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  [data-density="compact"] {
+    --size-type-base: var(--size-type-body);
+    --line-height-type-base: var(--line-height-type-body);
+    --size-radius-card: 6px;
+    --size-rail-edge: var(--size-rail);
+    --size-rail-bar: 0px;
+    --size-notice-start: 16px;
+
+  }
+
+  [data-density="roomy"] {
+    --size-type-base: var(--size-type-prose);
+    --line-height-type-base: var(--line-height-type-prose);
+    --size-radius-card: 8px;
+    --size-rail-edge: 0px;
+    --size-rail-bar: var(--size-rail);
+    --size-notice-start: 32px;
+
+  }
+
+  [data-mode="system"] {
+    color-scheme: light;
+    --color-bg: var(--color-palette-bg-light);
+    --color-surface: var(--color-palette-surface-light);
+    --color-surface-2: var(--color-palette-surface-2-light);
+    --color-border: var(--color-palette-border-light);
+    --color-border-strong: var(--color-palette-border-strong-light);
+    --color-text: var(--color-palette-text-light);
+    --color-text-muted: var(--color-palette-text-muted-light);
+    --color-accent: var(--color-palette-accent-light);
+    --color-accent-hover: var(--color-palette-accent-hover-light);
+    --color-accent-fill: var(--color-palette-accent-fill-light);
+    --color-accent-fill-hover: var(--color-palette-accent-fill-hover-light);
+    --color-accent-contrast: var(--color-palette-accent-contrast-light);
+    --color-success: var(--color-palette-success-light);
+    --color-warning: var(--color-palette-warning-light);
+    --color-danger: var(--color-palette-danger-light);
+    --color-brand-haze: var(--color-palette-brand-haze-light);
+    --color-brand-scheme-end: var(--color-palette-brand-scheme-end-light);
+    --color-brand: var(--color-palette-brand-light);
+    --color-brand-tint: var(--color-palette-brand-tint-light);
+    --color-swatch-ink: var(--color-palette-swatch-ink-light);
+    --color-swatch-wall: var(--color-palette-swatch-wall-light);
+    --color-swatch-spark: var(--color-palette-swatch-spark-light);
+    --color-series-1: var(--color-palette-series-1-light);
+    --color-series-2: var(--color-palette-series-2-light);
+    --color-series-3: var(--color-palette-series-3-light);
+    --color-series-4: var(--color-palette-series-4-light);
+    --color-series-5: var(--color-palette-series-5-light);
+    --color-series-6: var(--color-palette-series-6-light);
+    --color-shadow-pop: rgb(0 0 0 / 0.16);
+    --opacity-room: 0.95;
+    --color-room: var(--color-bg);
+    --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-mode="system"] {
+      color-scheme: dark;
+      --color-bg: var(--color-palette-bg-dark);
+      --color-surface: var(--color-palette-surface-dark);
+      --color-surface-2: var(--color-palette-surface-2-dark);
+      --color-border: var(--color-palette-border-dark);
+      --color-border-strong: var(--color-palette-border-strong-dark);
+      --color-text: var(--color-palette-text-dark);
+      --color-text-muted: var(--color-palette-text-muted-dark);
+      --color-accent: var(--color-palette-accent-dark);
+      --color-accent-hover: var(--color-palette-accent-hover-dark);
+      --color-accent-fill: var(--color-palette-accent-fill-dark);
+      --color-accent-fill-hover: var(--color-palette-accent-fill-hover-dark);
+      --color-accent-contrast: var(--color-palette-accent-contrast-dark);
+      --color-success: var(--color-palette-success-dark);
+      --color-warning: var(--color-palette-warning-dark);
+      --color-danger: var(--color-palette-danger-dark);
+      --color-brand-haze: var(--color-palette-brand-haze-dark);
+      --color-brand-scheme-end: var(--color-palette-brand-scheme-end-dark);
+      --color-brand: var(--color-palette-brand-dark);
+      --color-brand-tint: var(--color-palette-brand-tint-dark);
+      --color-swatch-ink: var(--color-palette-swatch-ink-dark);
+      --color-swatch-wall: var(--color-palette-swatch-wall-dark);
+      --color-swatch-spark: var(--color-palette-swatch-spark-dark);
+      --color-series-1: var(--color-palette-series-1-dark);
+      --color-series-2: var(--color-palette-series-2-dark);
+      --color-series-3: var(--color-palette-series-3-dark);
+      --color-series-4: var(--color-palette-series-4-dark);
+      --color-series-5: var(--color-palette-series-5-dark);
+      --color-series-6: var(--color-palette-series-6-dark);
+      --color-shadow-pop: rgb(0 0 0 / 0.6);
+      --opacity-room: 0.85;
+      --color-room: var(--color-bg);
+      --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
+    }
+  }
+}

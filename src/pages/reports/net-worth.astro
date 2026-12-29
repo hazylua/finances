@@ -1,0 +1,22 @@
+---
+import AppLayout from "../../app/AppLayout.astro";
+import { PageSheet } from "../../shared/self";
+import { database } from "../../app/database";
+import { buildBalanceHistory } from "../../reports";
+import { NetWorthReport } from "../../reports/ui";
+import { REPORTING_TIME_ZONE, todayIn } from "../../shared/dates";
+import { t } from "../../shared/i18n";
+
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const MONTHS = 12;
+const history = await buildBalanceHistory(database, today, MONTHS);
+---
+
+<AppLayout
+  title={t("reports.netWorth.title")}
+  current="/reports/net-worth"
+>
+  <PageSheet>
+    <NetWorthReport client:load history={history} />
+  </PageSheet>
+</AppLayout>

@@ -1,0 +1,529 @@
+{
+  "app": {
+    "pageTitle": "{{page}} · Finances",
+    "home": "Finances, overview",
+    "sidebar": "Places and sync",
+    "closeSidebar": "Close",
+    "navigation": "Main",
+    "places": "Places",
+    "more": "More",
+    "nav": {
+      "recurring": "Recurring",
+      "reports": "Reports"
+    },
+    "linkParams": {
+      "from": "start date",
+      "to": "end date",
+      "account": "account",
+      "institution": "institution",
+      "category": "category",
+      "kind": "type",
+      "q": "search",
+      "min": "lowest amount",
+      "max": "highest amount",
+      "measure": "what to add up",
+      "group": "grouping",
+      "compare": "comparison"
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "uncategorized_one": "{{count}} transaction has no category.",
+    "uncategorized_other": "{{count}} transactions have no category.",
+    "categorize_one": "Categorize it",
+    "categorize_other": "Categorize them",
+    "netPosition": {
+      "title": "Net position",
+      "span": "Span",
+      "spans": {
+        "1m": "1M",
+        "3m": "3M",
+        "all": "All"
+      },
+      "today": "Today",
+      "empty": "None",
+      "emptyNote": "No balances",
+      "changeSince": "{{change}} since {{date}}",
+      "daily": "Net position at the end of each day"
+    },
+    "thisMonth": {
+      "title": "This month",
+      "description": "{{current}}, against {{previous}}",
+      "empty": "No money in or out this month",
+      "unchanged": "Same as last month"
+    },
+    "spending": {
+      "title": "Spending this month",
+      "openReport": "Open as report",
+      "daily": "Spending through each day",
+      "today": "Today",
+      "empty": "No spending this month",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "same": "spent, as much as by {{date}}",
+      "less": "spent, {{amount}} less than by {{date}}",
+      "more": "spent, {{amount}} more than by {{date}}"
+    },
+    "accounts": {
+      "title": "Accounts",
+      "allTransactions": "All transactions",
+      "balanceIn": "Balance, {{currency}}",
+      "notUpdating": {
+        "needs_reauthorization": "not updating: sign-in refused",
+        "failing": "not updating: syncs are failing"
+      }
+    },
+    "usual": {
+      "title": "Not paid yet this month",
+      "description": "Paid by {{date}} last month",
+      "descriptionWithoutDate": "Paid by this day last month",
+      "empty": "No payments missing",
+      "payment": "Payment",
+      "last": "Last",
+      "lastIn": "Last, {{currency}}"
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "command": "unlock finances",
+    "password": "Password",
+    "showPassword": "Show password",
+    "submit": "Sign in",
+    "missingPassword": "Enter the password.",
+    "wrongPassword": "Wrong password",
+    "throttled_one": "Too many failed attempts. Try again in {{count}} minute.",
+    "throttled_other": "Too many failed attempts. Try again in {{count}} minutes.",
+    "sessionEnded": "Session ended",
+    "signedOut": "Signed out",
+    "signOut": "Sign out"
+  },
+  "accounts": {
+    "title": "Accounts",
+    "all": "All accounts",
+    "empty": "No accounts",
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "byInstitution": "Accounts by institution.",
+    "account": "Account",
+    "type": "Type",
+    "balance": "Balance",
+    "kinds": {
+      "checking": "Checking",
+      "savings": "Savings",
+      "credit_card": "Credit card",
+      "investment": "Investment"
+    },
+    "connectionNotes": {
+      "needs_reauthorization": "Needs authorization again",
+      "failing": "Not updating"
+    }
+  },
+  "institutions": {
+    "count_one": "{{count}} institution",
+    "count_other": "{{count}} institutions"
+  },
+  "categories": {
+    "title": "Categories",
+    "empty": "No categories",
+    "count_one": "{{count}} category",
+    "count_other": "{{count}} categories",
+    "none": "No category",
+    "category": "Category",
+    "name": "Name",
+    "kind": "Kind",
+    "kinds": {
+      "expense": "Expense",
+      "income": "Income"
+    },
+    "expenses": "Expenses",
+    "income": "Income",
+    "transactions": "Transactions",
+    "unused": "Unused",
+    "new": "New category",
+    "add": "Add category",
+    "errors": {
+      "nameTaken": "A category named \"{{name}}\" already exists.",
+      "deleted": "That category was deleted. Reload the page."
+    }
+  },
+  "transactions": {
+    "title": "Transactions",
+    "count_one": "{{count}} transaction",
+    "count_other": "{{count}} transactions",
+    "results": "Results",
+    "empty": "No transactions match these filters.",
+    "kinds": {
+      "income": "Income",
+      "expense": "Expense",
+      "transfer": "Transfer"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "posted": "Posted"
+    },
+    "columns": {
+      "date": "Date",
+      "description": "Description",
+      "account": "Account",
+      "categoryId": "Category",
+      "kind": "Type",
+      "status": "Status",
+      "amount": "Amount"
+    },
+    "filters": {
+      "label": "Filter transactions",
+      "ignored": "Some filters in this link weren't applied: {{names}}.",
+      "search": "Search",
+      "searchLabel": "Merchant or description",
+      "dates": "Dates",
+      "accounts": "Accounts",
+      "account": "Account",
+      "type": "Type",
+      "category": "Category",
+      "amount": "Amount",
+      "atLeast": "At least",
+      "atMost": "At most",
+      "amountFormat": "An amount such as 50 or 50,00",
+      "anyAmount": "any",
+      "start": "start",
+      "today": "today",
+      "range": "{{from}} – {{to}}",
+      "unknownInstitution": "An institution",
+      "unknownAccount": "An account",
+      "unknownCategory": "A category",
+      "apply": "Apply",
+      "clear": "Clear filters"
+    },
+    "selection": {
+      "row": "Select {{description}} on {{date}}",
+      "page": "Select every transaction on this page",
+      "category": "Category for the selected transactions",
+      "setCategory": "Set category"
+    },
+    "categoryFor": "Category for {{description}} on {{date}}",
+    "markRefund": "Mark as refund",
+    "markRefundFor": "Mark {{description}} on {{date}} as a refund",
+    "rowsPerPage": "Rows per page",
+    "pages": "Transaction pages",
+    "pageRange": "{{first}}–{{last}} of {{total}}",
+    "errors": {
+      "load": "The transactions didn't load: {{cause}}. Reload the page.",
+      "categorize": "Could not change the category: {{cause}}",
+      "refund": "Could not mark it as a refund: {{cause}}",
+      "removed": "That transaction was removed. Reload the page.",
+      "notMoneyIn": "it's a payment you made.",
+      "noPurchase": "No matching purchase found. Pick a category instead."
+    }
+  },
+  "transfers": {
+    "errors": {
+      "transactionNotFound": "Transaction {{id}} does not exist",
+      "notAPair": "A transfer pairs an outflow with an inflow",
+      "alreadyPaired": "Transaction {{id}} is already in a confirmed transfer"
+    }
+  },
+  "reports": {
+    "moneyIn": "Money in",
+    "moneyOut": "Money out",
+    "net": "Net",
+    "netPosition": "Net position",
+    "month": "Month",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "average": "Average",
+    "savingsRate": "Savings rate",
+    "errors": {
+      "load": "The report didn't load: {{cause}}. Reload the page.",
+      "delete": "Could not delete the report: {{cause}}",
+      "undoDelete": "Could not undo the delete: {{cause}}",
+      "nameTaken": "A report named \"{{name}}\" already exists."
+    },
+    "cashFlow": {
+      "title": "Cash flow",
+      "pageTitle": "Cash flow and categories",
+      "period": "Period",
+      "periods": {
+        "this-month": "This month",
+        "last-month": "Last month",
+        "3-months": "3 months",
+        "6-months": "6 months",
+        "all": "All"
+      },
+      "openCustom": "Open as custom report",
+      "summary": "Summary",
+      "empty": "No money in or out in this period.",
+      "byMonth": "Money in and out by month",
+      "historyStarts": "History starts {{date}}",
+      "monthsWithData_one": "{{count}} month with data",
+      "monthsWithData_other": "{{count}} months with data",
+      "transfersLeftOut": "Transfers left out",
+      "noRate": "None"
+    },
+    "byCategory": {
+      "moneyOut": "Money out by category",
+      "moneyIn": "Money in by category",
+      "empty": "Nothing in this period.",
+      "share": "Share"
+    },
+    "trends": {
+      "title": "Spending trends",
+      "monthsShown": "Months shown",
+      "months": "Months",
+      "empty": "No money in or out in these months",
+      "averageIn": "Average money in",
+      "averageOut": "Average money out",
+      "byMonth": "Month by month",
+      "byCategory": "Spending by category",
+      "noSpending": "No spending in these months",
+      "saved": "Saved",
+      "soFar": "so far",
+      "averagesOver_one": "Averages over {{count}} complete month",
+      "averagesOver_other": "Averages over {{count}} complete months"
+    },
+    "merchants": {
+      "title": "Merchants",
+      "period": "Period",
+      "thisMonth": "This month",
+      "empty": "No spending in this period",
+      "count": "Merchants",
+      "top": "Top 5 merchants",
+      "topNote": "Share of money out",
+      "bySpending": "Spending by merchant",
+      "refundsDeducted": "Refunds deducted",
+      "merchant": "Merchant",
+      "unknownCategory": "Unknown category",
+      "charges_one": "{{count}} charge",
+      "charges_other": "{{count}} charges, {{average}} on average",
+      "last": "last {{date}}",
+      "others_one": "{{count}} more merchant",
+      "others_other": "{{count}} more merchants"
+    },
+    "netWorth": {
+      "title": "Net worth",
+      "balances": "Balances",
+      "monthly": "Net position at the end of each month",
+      "completeMonths": "Leaves out months when some accounts have no history",
+      "byAccount": "Balance by account",
+      "noHistory": "No history"
+    },
+    "recurring": {
+      "title": "Recurring payments",
+      "active": "Active",
+      "stopped": "Stopped",
+      "stoppedNote": "Missed their last expected charge",
+      "empty": "No recurring payments",
+      "noActive": "No active payments",
+      "viewTransactions": "View transactions",
+      "perMonth": "Per month",
+      "perYear": "Per year",
+      "activePayments": "Active payments",
+      "merchant": "Merchant",
+      "amount": "Amount",
+      "lastCharge": "Last charge",
+      "nextCharge": "Next charge",
+      "chargesSince_one": "{{count}} charge since {{date}}",
+      "chargesSince_other": "{{count}} charges since {{date}}",
+      "late": "Late",
+      "noNextCharge": "None",
+      "cadences": {
+        "weekly": "Weekly",
+        "biweekly": "Every two weeks",
+        "monthly": "Monthly",
+        "quarterly": "Every three months",
+        "yearly": "Yearly"
+      }
+    },
+    "custom": {
+      "title": "Custom report",
+      "filters": "Filters",
+      "report": "Report",
+      "ignoredOptions": "Some options in this link weren't applied: {{names}}.",
+      "empty": "No transactions match these filters.",
+      "resultTitle": "{{measure}} by {{grouping}}",
+      "comparedPeriods": "{{current}}, compared with {{previous}}",
+      "totalFor": "Total, {{period}}",
+      "earlierTotal": "Earlier total",
+      "earlier": "Earlier",
+      "change": "Change",
+      "transactions": "Transactions",
+      "unknownInstitution": "Unknown institution",
+      "noDescription": "No description",
+      "others_one": "{{count}} other",
+      "others_other": "{{count}} others",
+      "measure": "Add up",
+      "measures": {
+        "expenses": "Money out",
+        "income": "Money in",
+        "net": "Net"
+      },
+      "groupBy": "Group by",
+      "groupings": {
+        "category": "Category",
+        "account": "Account",
+        "institution": "Institution",
+        "merchant": "Merchant",
+        "month": "Month"
+      },
+      "groupingsInTitle": {
+        "category": "category",
+        "account": "account",
+        "institution": "institution",
+        "merchant": "merchant",
+        "month": "month"
+      },
+      "compareWith": "Compare with",
+      "compareNeedsDates": "Pick a start and an end date to compare.",
+      "noComparison": "Nothing",
+      "comparisons": {
+        "previous-period": "The period before",
+        "previous-year": "The same dates a year earlier"
+      }
+    },
+    "saved": {
+      "title": "Saved reports",
+      "empty": "No saved reports",
+      "name": "Report name",
+      "save": "Save report",
+      "delete": "Delete",
+      "deleteNamed": "Delete {{name}}",
+      "undo": "Undo",
+      "undoNamed": "Undo deleting {{name}}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "connections": "Connections",
+    "notConnected": "Not connected",
+    "neverSynced": "never synced",
+    "lastSync": "last sync {{time}}",
+    "noSettings": "No settings",
+    "notSaved": "Not saved. Fix the marked fields.",
+    "saved": "Saved",
+    "save": "Save settings",
+    "syncEvery": "Sync every",
+    "interval": {
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "frequency": {
+      "minutes_one": "every minute",
+      "minutes_other": "every {{count}} minutes",
+      "hours_one": "every hour",
+      "hours_other": "every {{count}} hours",
+      "days_one": "every day",
+      "days_other": "every {{count}} days"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "mode": "Mode",
+      "modes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "invalidMode": "Pick light, dark or system."
+    },
+    "session": "Session"
+  },
+  "providers": {
+    "organizze": "Organizze",
+    "sampleData": "Sample data"
+  },
+  "organizze": {
+    "sync": "Sync from Organizze",
+    "email": "Email",
+    "apiKey": "API key",
+    "apiKeySaved": "API key (saved)",
+    "apiKeyDefault": "Default: the saved key",
+    "apiKeyHint": "Paste a read-only key from Configurações → Chaves de API in Organizze.",
+    "errors": {
+      "email": "That isn't a valid email address.",
+      "apiKeyRequired": "Add an API key to turn Organizze on.",
+      "cannotSaveKeys": "API keys can't be saved. Set SETTINGS_ENCRYPTION_KEY on the server."
+    },
+    "refused": "Organizze refused the email or API key.",
+    "failures": {
+      "noAnswer": "no answer",
+      "unreadable": "unreadable answer"
+    }
+  },
+  "sync": {
+    "now": "Sync now",
+    "connectBank": "Connect a bank",
+    "provider": "Provider",
+    "statuses": {
+      "active": "Connected",
+      "failing": "Failing",
+      "needs_reauthorization": "Refused",
+      "off": "Turned off"
+    },
+    "never": "Never synced",
+    "providerStatus": "{{provider}}: {{status}}, {{synced}}",
+    "results": {
+      "synced_one": "Synced {{count}} transaction",
+      "synced_other": "Synced {{count}} transactions",
+      "noConnections": "No connections to sync. Set one up in Settings.",
+      "failed": "{{provider}} didn't sync: {{cause}}."
+    },
+    "errors": {
+      "noProvider": "Pick a provider to sync.",
+      "failed": "Sync failed: {{cause}}"
+    },
+    "lastFailed": "The last sync failed: {{cause}}.",
+    "age": "Synced {{time}}",
+    "ageUpTo": "Synced {{time}}, up to {{date}}",
+    "causes": {
+      "rateLimited": "too many requests (HTTP 429)",
+      "refused": "it refused the email or API key",
+      "connectionMissing": "account not found (HTTP 404)",
+      "keyUnreadable": "the saved API key can't be read",
+      "connectionRemoved": "the connection was removed",
+      "superseded": "another sync finished first"
+    }
+  },
+  "charts": {
+    "showTable": "Show as table",
+    "day": "Day",
+    "current": "Current",
+    "previous": "Previous",
+    "historyStarts": "History starts",
+    "noData": "no data"
+  },
+  "shared": {
+    "total": "Total",
+    "withCurrency": "{{label}} ({{currency}})",
+    "inCurrency": "{{label}}, {{currency}}",
+    "up": "up",
+    "down": "down",
+    "unchanged": "unchanged",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "removeFilter": "Remove filter",
+    "selectedTransactions": "Selected transactions",
+    "selected": "{{count}} selected",
+    "clearSelection": "Clear",
+    "flows": {
+      "in": "money in",
+      "out": "money out",
+      "transfer": "transfer"
+    },
+    "dates": {
+      "title": "Dates",
+      "from": "From",
+      "to": "To",
+      "presets": "Presets",
+      "all": "All dates",
+      "ranges": {
+        "this-month": "This month",
+        "last-month": "Last month",
+        "last-3-months": "Last 3 months",
+        "this-year": "This year"
+      }
+    },
+    "noAnswer": "no answer from the server"
+  }
+}

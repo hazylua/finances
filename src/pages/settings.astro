@@ -1,0 +1,264 @@
+---
+import { actions, isInputError } from "astro:actions";
+import { createElement, Fragment as ReactFragment } from "react";
+
+import { listAccounts } from "../accounts";
+import AppLayout from "../app/AppLayout.astro";
+import ConnectionSection from "../app/ConnectionSection";
+import { CategoriesSettings } from "../app/CategoriesSettings";
+import { database } from "../app/database";
+import { listSyncableProviders, providerLabel, secretBox } from "../app/providers";
+import { listCategories } from "../categories";
+import { listConnections } from "../connections";
+import { ORGANIZZE_PROVIDER_NAME } from "../organizze";
+import { findProviderSettings, SYNC_INTERVAL_CHOICES } from "../settings";
+import { DEFAULT_SYNC_INTERVAL_MINUTES, syncFrequencyLabel, syncIntervalLabel } from "../settings/ui";
+import { REPORTING_TIME_ZONE } from "../shared/dates";
+import { formatRecentTime } from "../shared/format";
+import { MODES, modeFrom } from "../app/appearance";
+import { appUrl } from "../shared/app-url";
+import { t } from "../shared/i18n";
+import {
+  Button,
+  Checkbox,
+  Dot,
+  Field,
+  Icon,
+  Notice,
+  Section,
+  Select,
+  TextInput,
+  PageSheet,
+} from "../shared/self";
+import { countTransactionsByCategory } from "../transactions";
+
+const result = Astro.getActionResult(actions.organizze.saveSettings);
+const fieldErrors = result?.error && isInputError(result.error) ? result.error.fields : {};
+const formError = result?.error
+  ? isInputError(result.error)
+    ? t("settings.notSaved")
+    : result.error.message
+  : undefined;
+
+const [settings, connections, box, syncable, accounts, categories, counts] = await Promise.all([
+  findProviderSettings(database, ORGANIZZE_PROVIDER_NAME),
+  listConnections(database),
+  secretBox(),
+  listSyncableProviders(),
+  listAccounts(database),
+  listCategories(database),
+  countTransactionsByCategory(database),
+]);
+const connection = connections.find((c) => c.providerName === ORGANIZZE_PROVIDER_NAME);
+const interval = settings?.syncIntervalMinutes ?? DEFAULT_SYNC_INTERVAL_MINUTES;
+const STATUS_TONES = {
+  active: "success",
+  needs_reauthorization: "danger",
+  failing: "warning",
+} as const;
+const now = new Date();
+const mode = modeFrom(Astro.cookies);
+
+function connectionMeta(providerName: string, every: number | undefined) {
+  const own = connections.filter((c) => c.providerName === providerName);
+  if (own.length === 0) return t("settings.notConnected");
+  const provider = syncable.find((p) => p.name === providerName);
+  const accountCount = accounts.filter((a) => own.some((c) => c.id === a.connectionId)).length;
+  const status = t(`sync.statuses.${provider?.status ?? "off"}`);
+  const words = [
+    status,
+    provider?.syncedAt === undefined
+      ? t("settings.neverSynced")
+      : t("settings.lastSync", {
+          time: formatRecentTime(provider.syncedAt, now, REPORTING_TIME_ZONE),
+        }),
+    every === undefined ? undefined : syncFrequencyLabel(every),
+    t("accounts.count", { count: accountCount }),
+  ]
+    .filter((part) => part !== undefined)
+    .join(" · ");
+  return createElement(
+    "span",
+    { className: "connection-meta" },
+    createElement(Dot, {
+      tone: provider === undefined ? "neutral" : STATUS_TONES[provider.status],
+      word: status,
+    }),
+    words,
+  );
+}
+
+function headActions(providerName: string) {
+  const canSync = syncable.some((p) => p.name === providerName);
+  return createElement(
+    ReactFragment,
+    null,
+    canSync
+      ? createElement(
+          "form",
+          { method: "post", action: actions.sync.runProvider, "data-sync-provider": providerName },
+          createElement("input", { type: "hidden", name: "providerName", value: providerName }),
+          createElement(
+            Button,
+            { variant: "secondary", size: "sm", type: "submit", icon: "refresh-cw" },
+            t("sync.now"),
+          ),
+        )
+      : null,
+  );
+}
+function connectionProblem(): string | undefined {
+  if (connection?.status === "needs_reauthorization") return t("organizze.refused");
+  const failure = syncable.find((p) => p.name === ORGANIZZE_PROVIDER_NAME)?.lastFailure;
+  return failure === undefined || failure.outcome === "needs_reauthorization"
+    ? undefined
+    : t("sync.lastFailed", { cause: failure.cause });
+}
+const organizzeProblem = connectionProblem();
+const others = syncable.filter((p) => p.name !== ORGANIZZE_PROVIDER_NAME);
+---
+
+<AppLayout title={t("settings.title")} current="/settings">
+  <PageSheet>
+    <Section title={t("settings.connections")} titleId="providers-heading">
+      <div class="connections">
+        <ConnectionSection
+          name={providerLabel(ORGANIZZE_PROVIDER_NAME)}
+          nameId="organizze-heading"
+          meta={connectionMeta(ORGANIZZE_PROVIDER_NAME, settings?.enabled ? interval : undefined)}
+          actions={headActions(ORGANIZZE_PROVIDER_NAME)}
+          data-provider-settings={ORGANIZZE_PROVIDER_NAME}
+          data-connection-status={connection?.status}
+        >
+          <div class="stack gap-block">
+            {organizzeProblem === undefined ? null : <Notice tone="warning">{organizzeProblem}</Notice>}
+            {box === undefined ? (
+              <Notice kind="failure" tone="danger">
+                {t("organizze.errors.cannotSaveKeys")}
+              </Notice>
+            ) : null}
+            {result?.data ? <Notice tone="success">{t("settings.saved")}</Notice> : null}
+            {formError === undefined ? null : <Notice kind="failure" tone="danger">{formError}</Notice>}
+            <form
+              method="post"
+              action={actions.organizze.saveSettings}
+              class="settings-form"
+              data-organizze-settings
+            >
+              <Checkbox
+                name="enabled"
+                defaultChecked={settings?.enabled ?? false}
+                label={t("organizze.sync")}
+              />
+              <div class="settings-fields">
+                <Field
+                  htmlFor="organizze-email"
+                  label={t("organizze.email")}
+                  error={fieldErrors.email?.join(" ")}
+                  errorId="organizze-email-error"
+                >
+                  <TextInput
+                    id="organizze-email"
+                    type="email"
+                    name="email"
+                    required
+                    maxLength={320}
+                    autoComplete="username"
+                    defaultValue={settings?.options["email"] ?? ""}
+                    aria-invalid={fieldErrors.email ? true : undefined}
+                    aria-describedby={fieldErrors.email ? "organizze-email-error" : undefined}
+                  />
+                </Field>
+                <Field
+                  htmlFor="organizze-api-key"
+                  label={settings?.hasSecret ? t("organizze.apiKeySaved") : t("organizze.apiKey")}
+                  description={settings?.hasSecret
+                    ? t("organizze.apiKeyDefault")
+                    : t("organizze.apiKeyHint")}
+                  descriptionId="organizze-api-key-hint"
+                  error={fieldErrors.apiKey?.join(" ")}
+                  errorId="organizze-api-key-error"
+                >
+                  <TextInput
+                    id="organizze-api-key"
+                    content="technical"
+                    type="password"
+                    name="apiKey"
+                    maxLength={512}
+                    autoComplete="off"
+                    aria-invalid={fieldErrors.apiKey ? true : undefined}
+                    aria-describedby={fieldErrors.apiKey
+                      ? "organizze-api-key-hint organizze-api-key-error"
+                      : "organizze-api-key-hint"}
+                  />
+                </Field>
+              </div>
+              <div class="settings-form-foot">
+                <Field htmlFor="organizze-interval" label={t("settings.syncEvery")}>
+                  <Select id="organizze-interval" name="syncIntervalMinutes">
+                    {SYNC_INTERVAL_CHOICES.map((minutes) => (
+                      <option value={minutes} selected={minutes === interval}>
+                        {syncIntervalLabel(minutes)}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Button variant="primary" type="submit">{t("settings.save")}</Button>
+              </div>
+            </form>
+          </div>
+        </ConnectionSection>
+        {
+          others.map((provider) => (
+            <ConnectionSection
+              name={provider.label}
+              nameId={`${provider.name}-heading`}
+              meta={connectionMeta(provider.name, undefined)}
+              actions={headActions(provider.name)}
+              data-provider-settings={provider.name}
+            >
+              <p class="small muted">{t("settings.noSettings")}</p>
+            </ConnectionSection>
+          ))
+        }
+      </div>
+    </Section>
+    <CategoriesSettings
+      client:load
+      categories={categories}
+      counts={Object.fromEntries(counts)}
+    />
+    <Section title={t("settings.appearance.title")} titleId="appearance-heading">
+      <form method="post" action={appUrl("/appearance")} class="stack gap-2" data-appearance>
+        <span class="field-label" id="mode-label">{t("settings.appearance.mode")}</span>
+        <div data-scope="segmented" data-part="container" role="group" aria-labelledby="mode-label">
+          {
+            MODES.map((option) => (
+              <button
+                type="submit"
+                name="mode"
+                value={option}
+                data-scope="segmented"
+                data-part="option"
+                data-chosen={option === mode ? "yes" : undefined}
+                aria-pressed={option === mode ? "true" : "false"}
+              >
+                <span data-scope="segmented" data-part="option-text">
+                  {t(`settings.appearance.modes.${option}`)}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </form>
+    </Section>
+    <Section title={t("settings.session")} titleId="session-heading">
+      <form method="post" action={appUrl("/logout")} data-settings-sign-out>
+        <button data-scope="button" data-part="container" data-variant="secondary" type="submit">
+          <Icon scope="button" name="icon" glyph="log-out" />
+          <span data-scope="button" data-part="label">{t("auth.signOut")}</span>
+        </button>
+      </form>
+    </Section>
+  </PageSheet>
+</AppLayout>

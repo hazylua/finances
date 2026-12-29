@@ -1,0 +1,29 @@
+---
+import { listAccountOverviews } from "../../accounts";
+import AppLayout from "../../app/AppLayout.astro";
+import { PageSheet } from "../../shared/self";
+import { database } from "../../app/database";
+import { listCategories } from "../../categories";
+import { buildRecurringPayments } from "../../reports";
+import { RecurringPayments } from "../../reports/ui";
+import { REPORTING_TIME_ZONE, todayIn } from "../../shared/dates";
+import { t } from "../../shared/i18n";
+
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const [report, accounts, categories] = await Promise.all([
+  buildRecurringPayments(database, today),
+  listAccountOverviews(database),
+  listCategories(database),
+]);
+---
+
+<AppLayout title={t("reports.recurring.title")} current="/reports/recurring">
+  <PageSheet>
+    <RecurringPayments
+      report={report}
+      today={today}
+      categoryNames={Object.fromEntries(categories.map((category) => [category.id, category.name]))}
+      accountNames={Object.fromEntries(accounts.map((account) => [account.id, account.name]))}
+    />
+  </PageSheet>
+</AppLayout>

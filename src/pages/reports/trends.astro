@@ -1,0 +1,35 @@
+---
+import AppLayout from "../../app/AppLayout.astro";
+import { PageSheet } from "../../shared/self";
+import { database } from "../../app/database";
+import PeriodLinks from "../../app/PeriodLinks.astro";
+import { buildSpendingTrends } from "../../reports";
+import { SpendingTrends } from "../../reports/ui";
+import { appUrl } from "../../shared/app-url";
+import { REPORTING_TIME_ZONE, todayIn } from "../../shared/dates";
+import { t } from "../../shared/i18n";
+
+const CHOICES = [6, 12] as const;
+const asked = Number(Astro.url.searchParams.get("months"));
+const months = CHOICES.find((choice) => choice === asked) ?? 6;
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const trends = await buildSpendingTrends(database, today, months);
+---
+
+<AppLayout
+  title={t("reports.trends.title")}
+  current="/reports/trends"
+>
+  <PeriodLinks
+    slot="actions"
+    label={t("reports.trends.monthsShown")}
+    options={CHOICES.map((choice) => ({
+      href: appUrl(`/reports/trends?months=${choice}`),
+      label: t("reports.months", { count: choice }),
+      chosen: choice === months,
+    }))}
+  />
+  <PageSheet>
+    <SpendingTrends trends={trends} />
+  </PageSheet>
+</AppLayout>

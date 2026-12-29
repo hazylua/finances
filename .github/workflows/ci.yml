@@ -1,0 +1,60 @@
+# Runs on every pull request and every push to main: the same checks as `pnpm verify`, then the
+# Playwright specs against the built server. Integration and e2e tests need Postgres, so a service
+# container stands in for compose.yaml, with the same user and the two test databases.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: finances
+          POSTGRES_PASSWORD: finances
+          POSTGRES_DB: finances
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U finances"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: finances
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create the test databases
+        run: psql -h localhost -U finances -d finances -f compose/create-test-databases.sql
+      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm exec playwright install --with-deps chromium firefox
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

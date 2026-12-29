@@ -1,0 +1,35 @@
+---
+import { listAccountOverviews } from "../../accounts";
+import AppLayout from "../../app/AppLayout.astro";
+import { CustomReportView } from "../../app/CustomReportView";
+import { database } from "../../app/database";
+import { listCategories } from "../../categories";
+import { buildCustomReport, customReportFromSearchParams, listSavedReports } from "../../reports";
+import { REPORTING_TIME_ZONE, todayIn } from "../../shared/dates";
+import { t } from "../../shared/i18n";
+
+const { spec, ignored } = customReportFromSearchParams(Astro.url.searchParams);
+const today = todayIn(REPORTING_TIME_ZONE, new Date());
+const [report, savedReports, accounts, categories] = await Promise.all([
+  buildCustomReport(database, spec),
+  listSavedReports(database),
+  listAccountOverviews(database),
+  listCategories(database),
+]);
+---
+
+<AppLayout
+  title={t("reports.custom.title")}
+  current="/reports/custom"
+>
+  <CustomReportView
+    client:load
+    initialSpec={spec}
+    ignoredParams={ignored}
+    today={today}
+    report={report}
+    savedReports={savedReports}
+    accounts={accounts}
+    categories={categories}
+  />
+</AppLayout>
