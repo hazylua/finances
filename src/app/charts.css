@@ -155,7 +155,7 @@
   padding: calc(var(--size-space) * 2) calc(var(--size-space) * 3);
   border: 1px solid var(--color-border);
   border-radius: var(--size-radius-card);
-  background-color: var(--color-room);
+  background-color: var(--color-glass);
   box-shadow: var(--shadow-pop);
   color: var(--color-text-muted);
   font-size: var(--size-type-small);

@@ -1300,7 +1300,7 @@ export function FilterMenu({
         <span {...part("button", "label")}>{value ? `${label} · ${value}` : label}</span>
         <Icon scope="button" name="icon" glyph="chevron-down" />
       </summary>
-      <div {...part("filter-menu", "layer")} data-surface="room">
+      <div {...part("filter-menu", "layer")} data-surface="glass">
         <div {...part("filter-menu", "list")}>{children}</div>
         {footer === undefined ? null : <div {...part("filter-menu", "footer")}>{footer}</div>}
       </div>

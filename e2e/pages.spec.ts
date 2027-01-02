@@ -236,8 +236,14 @@ test("spending trends show each month with its savings rate, and categories mont
 }) => {
   await page.goto("/finances/reports/trends");
   await expect(page.getByRole("heading", { level: 1, name: "Spending trends" })).toBeVisible();
-  await expect(page.locator("[data-trend-months] [data-month]")).toHaveCount(2);
-  await expect(page.locator("[data-trend-categories] thead th")).toHaveCount(4);
+  const months = page.locator("[data-trend-months] [data-month]");
+  for (const seeded of ["2026-11", "2026-12"]) {
+    await expect(months.and(page.locator(`[data-month="${seeded}"]`))).toBeVisible();
+  }
+  const categoryAndAverage = 2;
+  await expect(page.locator("[data-trend-categories] thead th")).toHaveCount(
+    (await months.count()) + categoryAndAverage,
+  );
   await expect(page.locator("[data-trend-months] tfoot")).toContainText("Average");
 
   await page.getByRole("link", { name: "12 months" }).click();

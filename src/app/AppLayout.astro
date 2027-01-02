@@ -150,6 +150,7 @@ const moreCurrent = !tabs.some((tab) => isCurrent(tab.href));
                     <Icon scope="button" name="icon" glyph="x" />
                   </button>
                 </div>
+                <div data-scope="sidebar" data-part="divider" aria-hidden="true" />
               </div>
               <nav data-scope="sidebar" data-part="navigation" aria-label={t("app.navigation")}>
                 <div data-scope="sidebar" data-part="places">
@@ -285,6 +286,8 @@ const moreCurrent = !tabs.some((tab) => isCurrent(tab.href));
                 </div>
               </div>
             </div>
+            <div data-scope="sidebar" data-part="shadow" aria-hidden="true" />
+            <div data-scope="sidebar" data-part="edge" aria-hidden="true" />
           </aside>
           <header data-scope="workbench-frame" data-part="phone-bar">
             <Wordmark held="workbench-frame.phone-wordmark" label={t("app.home")} />
