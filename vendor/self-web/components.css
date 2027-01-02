@@ -72,7 +72,6 @@
     opacity: var(--self-ring-drawn);
     mask: var(--self-focus-box, var(--self-focus-box-1));
   }
-  /* Neighbors take the boxes in turn. What stands alone in its parent takes the turn of what holds it. */
   :where([data-scope]:is([data-part="container"], a, button, [tabindex]):nth-child(5n + 1):not(:only-child)) {
     --self-focus-box: var(--self-focus-box-1);
   }
@@ -18481,7 +18480,6 @@
     }
   }
 
-  /* index-frame: what its looks cannot say yet */
   :where(body:has(> [data-scope="index-frame"][data-part="frame"])) {
     margin: 0;
   }
@@ -18490,7 +18488,6 @@
     block-size: auto;
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
-  /* The page scrolls and the sidebar stays. Its edge lies over the islands' lines. */
   :where([data-held="index-frame.sidebar"]) {
     position: sticky;
     z-index: 1;
@@ -18608,7 +18605,6 @@
     :where([data-held="workbench-frame.sidebar"]:popover-open) > :where([data-scope="sidebar"][data-part="panel"]) {
       inline-size: 100%;
     }
-    /* A Drawer has its own edge and shadow. */
     :where([data-held="workbench-frame.sidebar"]) > :where([data-scope="sidebar"][data-part="edge"], [data-scope="sidebar"][data-part="shadow"]) {
       display: none;
     }
@@ -18643,7 +18639,6 @@
     }
   }
 
-  /* an element that can't hold the drawn box keeps the ruled ring */
   :where(:is(input, select, textarea, img, svg)[data-scope]) {
     outline-color: var(--self-ring-color);
   }
