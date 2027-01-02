@@ -39,7 +39,9 @@ for (const width of [1440, 390]) {
           };
           const box = el.getBoundingClientRect();
           if (box.width === 0) continue;
-          if (box.right > inner.right + 1 || box.left < inner.left - 1) {
+          // self draws a link's highlight 2px past its words on each side.
+          const slack = el.matches('[data-scope="link"][data-part="label"]') ? 2 : 1;
+          if (box.right > inner.right + slack || box.left < inner.left - slack) {
             found.push(
               `${el.getAttribute("data-scope")}.${el.getAttribute("data-part")} in ${holder.tagName.toLowerCase()}.${holder.className}: ${Math.round(box.left)}–${Math.round(box.right)} vs ${Math.round(inner.left)}–${Math.round(inner.right)}`,
             );
